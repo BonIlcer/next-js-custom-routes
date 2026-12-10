@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import type { Comment } from '@/entities/comment';
-import { AddComment } from '@/features/add-comment';
+import type { Comment } from '@/api/comments';
+import { AddComment } from './add-comment';
 
 export function Discussion({ postId, initial }: { postId: number; initial: Comment[] }) {
   const [comments, setComments] = useState(() =>

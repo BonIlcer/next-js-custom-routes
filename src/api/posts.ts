@@ -1,4 +1,4 @@
-import { ApiError, request } from '@/shared/api';
+import { ApiError, request } from './request';
 
 export interface Post {
   id: number;

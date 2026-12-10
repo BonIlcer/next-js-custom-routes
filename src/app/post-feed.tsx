@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { getPosts, PAGE_SIZE, type Post } from '@/entities/post';
-import { postUrl } from '@/shared/config/routes';
+import { getPosts, PAGE_SIZE, type Post } from '@/api/posts';
+import { postUrl } from '@/routes';
 
 export function PostFeed({ initial }: { initial: Post[] }) {
   const [posts, setPosts] = useState(initial);

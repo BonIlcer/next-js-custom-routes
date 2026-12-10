@@ -1,7 +1,7 @@
 'use client';
 
 import { type FormEvent, useState } from 'react';
-import { createComment, type Comment } from '@/entities/comment';
+import { createComment, type Comment } from '@/api/comments';
 
 export function AddComment({
   postId,
