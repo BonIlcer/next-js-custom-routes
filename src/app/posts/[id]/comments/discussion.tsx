@@ -1,15 +1,15 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import type { Comment } from '@/api/comments';
-import { AddComment } from './add-comment';
+import { useState } from 'react'
+import type { Comment } from '@/api/comments'
+import { AddComment } from './add-comment'
 
 export function Discussion({ postId, initial }: { postId: number; initial: Comment[] }) {
   const [comments, setComments] = useState(() =>
     initial.map((comment) => ({ key: `api-${comment.id}`, comment })),
-  );
+  )
   function prepend(comment: Comment) {
-    setComments((current) => [{ key: `local-${current.length}`, comment }, ...current]);
+    setComments((current) => [{ key: `local-${current.length}`, comment }, ...current])
   }
   return (
     <>
@@ -25,5 +25,5 @@ export function Discussion({ postId, initial }: { postId: number; initial: Comme
         ))}
       </ol>
     </>
-  );
+  )
 }

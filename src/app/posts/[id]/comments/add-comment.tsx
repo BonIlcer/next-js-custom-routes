@@ -1,40 +1,40 @@
-'use client';
+'use client'
 
-import { type FormEvent, useState } from 'react';
-import { createComment, type Comment } from '@/api/comments';
+import { type FormEvent, useState } from 'react'
+import { createComment, type Comment } from '@/api/comments'
 
 export function AddComment({
   postId,
   onCreated,
 }: {
-  postId: number;
-  onCreated: (comment: Comment) => void;
+  postId: number
+  onCreated: (comment: Comment) => void
 }) {
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState('');
+  const [pending, setPending] = useState(false)
+  const [message, setMessage] = useState('')
 
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim();
-    const body = String(data.get('body') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') ?? '').trim()
+    const body = String(data.get('body') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
     if (!name || !body) {
-      setMessage('Введите имя и текст комментария.');
-      return;
+      setMessage('Введите имя и текст комментария.')
+      return
     }
-    setPending(true);
-    setMessage('');
+    setPending(true)
+    setMessage('')
     try {
-      const comment = await createComment({ postId, name, email, body });
-      onCreated(comment);
-      form.reset();
-      setMessage('Комментарий добавлен.');
+      const comment = await createComment({ postId, name, email, body })
+      onCreated(comment)
+      form.reset()
+      setMessage('Комментарий добавлен.')
     } catch {
-      setMessage('Не удалось отправить комментарий. Попробуйте ещё раз.');
+      setMessage('Не удалось отправить комментарий. Попробуйте ещё раз.')
     } finally {
-      setPending(false);
+      setPending(false)
     }
   }
 
@@ -61,5 +61,5 @@ export function AddComment({
       </fieldset>
       <p role="status">{message}</p>
     </form>
-  );
+  )
 }

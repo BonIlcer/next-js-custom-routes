@@ -1,27 +1,27 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { getPosts, PAGE_SIZE, type Post } from '@/api/posts';
-import { postUrl } from '@/routes';
+import Link from 'next/link'
+import { useState } from 'react'
+import { getPosts, PAGE_SIZE, type Post } from '@/api/posts'
+import { postUrl } from '@/routes'
 
 export function PostFeed({ initial }: { initial: Post[] }) {
-  const [posts, setPosts] = useState(initial);
-  const [hasMore, setHasMore] = useState(initial.length === PAGE_SIZE);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [posts, setPosts] = useState(initial)
+  const [hasMore, setHasMore] = useState(initial.length === PAGE_SIZE)
+  const [loading, setLoading] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   async function loadMore() {
-    setLoading(true);
-    setFailed(false);
+    setLoading(true)
+    setFailed(false)
     try {
-      const next = await getPosts(posts.length);
-      setPosts([...posts, ...next]);
-      setHasMore(next.length === PAGE_SIZE);
+      const next = await getPosts(posts.length)
+      setPosts([...posts, ...next])
+      setHasMore(next.length === PAGE_SIZE)
     } catch {
-      setFailed(true);
+      setFailed(true)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
   }
 
@@ -45,5 +45,5 @@ export function PostFeed({ initial }: { initial: Post[] }) {
         </button>
       )}
     </>
-  );
+  )
 }

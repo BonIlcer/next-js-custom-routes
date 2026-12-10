@@ -1,4 +1,4 @@
-'use client';
+'use client'
 
 export default function LoadError() {
   return (
@@ -6,5 +6,5 @@ export default function LoadError() {
       <h1>Не удалось загрузить страницу</h1>
       <button onClick={() => window.location.reload()}>Повторить</button>
     </>
-  );
+  )
 }

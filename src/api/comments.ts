@@ -1,15 +1,15 @@
-import { request } from './request';
+import { request } from './request'
 
 export interface Comment {
-  id: number;
-  postId: number;
-  name: string;
-  email: string;
-  body: string;
+  id: number
+  postId: number
+  name: string
+  email: string
+  body: string
 }
 
 export function getComments(postId: number) {
-  return request<Comment[]>(`/posts/${postId}/comments`);
+  return request<Comment[]>(`/posts/${postId}/comments`)
 }
 
 export function createComment(comment: Omit<Comment, 'id'>) {
@@ -17,5 +17,5 @@ export function createComment(comment: Omit<Comment, 'id'>) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(comment),
-  });
+  })
 }

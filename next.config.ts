@@ -1,4 +1,4 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from 'next'
 
 const config: NextConfig = {
   output: 'standalone',
@@ -6,8 +6,8 @@ const config: NextConfig = {
     return [
       { source: '/post-:id([1-9][0-9]*)', destination: '/posts/:id' },
       { source: '/post-:id([1-9][0-9]*)-comments', destination: '/posts/:id/comments' },
-    ];
+    ]
   },
-};
+}
 
-export default config;
+export default config
