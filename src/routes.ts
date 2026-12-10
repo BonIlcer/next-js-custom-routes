@@ -1,2 +1,2 @@
-export const postUrl = (id: number) => `/post-${id}`
-export const commentsUrl = (id: number) => `${postUrl(id)}-comments`
+export const postUrl = (postId: number) => `/post-${postId}`
+export const commentsUrl = (postId: number) => `${postUrl(postId)}-comments`

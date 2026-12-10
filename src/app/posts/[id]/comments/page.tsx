@@ -1,18 +1,16 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getPost } from '@/api/posts'
 import { getComments } from '@/api/comments'
 import { postUrl } from '@/routes'
 import { Discussion } from './discussion'
 
 export default async function CommentsPage({ params }: PageProps<'/posts/[id]/comments'>) {
-  const post = await getPost((await params).id)
-  if (!post) notFound()
+  const postId = Number((await params).id)
+
   return (
-    <>
-      <Link href={postUrl(post.id)}>К посту</Link>
-      <h1>Комментарии к «{post.title}»</h1>
-      <Discussion key={post.id} postId={post.id} initial={await getComments(post.id)} />
-    </>
+    <section>
+      <Link href={postUrl(postId)}>Скрыть комментарии</Link>
+      <h2>Комментарии</h2>
+      <Discussion postId={postId} initial={await getComments(postId)} />
+    </section>
   )
 }
