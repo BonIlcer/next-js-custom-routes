@@ -7,6 +7,7 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 
 export const feedKey = ['posts', 'feed'] as const
 export const addedCommentsKey = ['comments', 'added'] as const
+export const commentAuthorKey = ['comments', 'author'] as const
 const cacheLifetime = 24 * 60 * 60 * 1000
 
 export function FeedQueryProvider({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function FeedQueryProvider({ children }: { children: ReactNode }) {
     }
     queryClient.setQueryDefaults(feedKey, persistedDefaults)
     queryClient.setQueryDefaults(addedCommentsKey, persistedDefaults)
+    queryClient.setQueryDefaults(commentAuthorKey, persistedDefaults)
     return queryClient
   })
 
