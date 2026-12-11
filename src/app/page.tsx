@@ -1,5 +1,5 @@
 import { getPosts } from '@/api/posts'
-import { PostFeed } from './post-feed'
+import { PostFeed } from './_components/post-feed'
 
 export default async function FeedPage() {
   return (

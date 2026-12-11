@@ -8,7 +8,9 @@ export default async function CommentsPage({ params }: PageProps<'/posts/[id]/co
 
   return (
     <section>
-      <Link href={postUrl(postId)}>Скрыть комментарии</Link>
+      <Link href={postUrl(postId)} replace scroll={false}>
+        Скрыть комментарии
+      </Link>
       <h2>Комментарии</h2>
       <Discussion postId={postId} initial={await getComments(postId)} />
     </section>

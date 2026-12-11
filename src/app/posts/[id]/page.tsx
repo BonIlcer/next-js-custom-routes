@@ -4,7 +4,7 @@ import { commentsUrl } from '@/routes'
 export default async function PostPage({ params }: PageProps<'/posts/[id]'>) {
   const postId = Number((await params).id)
   return (
-    <Link href={commentsUrl(postId)} scroll={false}>
+    <Link href={commentsUrl(postId)} replace scroll={false}>
       Комментарии
     </Link>
   )
