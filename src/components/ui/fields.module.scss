@@ -1,0 +1,35 @@
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: var(--small);
+  input,
+  textarea {
+    min-width: 0;
+    width: 100%;
+    font-size: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--field);
+    padding: 11px 14px;
+    transition: border-color var(--speed);
+    &::placeholder {
+      color: var(--muted);
+    }
+    &:hover {
+      border-color: var(--muted);
+    }
+    &:focus {
+      border-color: var(--accent);
+    }
+    &[aria-invalid='true'],
+    &:user-invalid {
+      border-color: var(--danger);
+    }
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+}

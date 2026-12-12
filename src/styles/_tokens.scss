@@ -1,0 +1,32 @@
+:root {
+  --canvas: #080a12;
+  --text: #fff;
+  --muted: #a2a2b1;
+  --accent: #dcffaa;
+  --danger: #ffaba8;
+  --line: #ffffff21;
+  --field: #080a1299;
+  --action: radial-gradient(43.16% 90.03% at 31.84% 0%, white, #ffe4c6 64.9%, #dcffaa);
+  --on-action: #080a12;
+  --surface: linear-gradient(123.6deg, #1b1c2199 12%, #43455199 53%, #17181b99 88%);
+  --heading: linear-gradient(136deg, white 52%, #ffffffb8);
+  --glow: #a592ff21;
+  --font: 'Golos Text Variable', system-ui, sans-serif;
+  --display: clamp(2.25rem, 5vw, 3.25rem);
+  --title: 1.1875rem;
+  --small: 0.875rem;
+  --radius-card: 24px;
+  --radius-control: 12px;
+  --radius-large: 14px;
+  --gap: 16px;
+  --inset: 22px;
+  --section: clamp(32px, 5vw, 64px);
+  --width: 1180px;
+  --reading: 780px;
+  --speed: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0s;
+  }
+}

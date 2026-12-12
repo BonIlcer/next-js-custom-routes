@@ -1,0 +1,109 @@
+.kit {
+  padding: 24px 0 var(--section);
+  background: var(--canvas);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  &:has(.switch input:checked) {
+    color-scheme: light;
+    --canvas: #f5f6fa;
+    --surface: white;
+    --text: #132039;
+    --heading: var(--text);
+    --muted: #52617a;
+    --line: #cad2df;
+    --action: #274bc8;
+    --on-action: white;
+    --accent: #274bc8;
+    --field: #f5f6fa;
+    --danger: #a21f31;
+    --radius-card: 10px;
+    --radius-control: 6px;
+    --radius-large: 6px;
+  }
+  section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding-inline: var(--gap);
+  }
+  section > div:only-of-type {
+    flex: 1;
+  }
+}
+.switch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-inline: var(--inset);
+  font-size: var(--small);
+  cursor: pointer;
+  input {
+    accent-color: var(--accent);
+  }
+}
+.columns,
+.colors,
+.icons {
+  display: grid;
+  gap: var(--gap);
+}
+.columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  row-gap: 36px;
+  margin-top: 36px;
+}
+.colors,
+.icons {
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  font-size: var(--small);
+  color: var(--muted);
+}
+.colors span {
+  display: block;
+  height: 72px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.icons span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  svg {
+    color: var(--text);
+  }
+}
+.sample {
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+  strong {
+    font-size: var(--display);
+    font-weight: 500;
+  }
+  small {
+    color: var(--danger);
+    margin-top: -10px;
+  }
+  a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  span {
+    width: 100%;
+  }
+}
+.buttons span,
+.sample span {
+  color: var(--muted);
+  font-size: var(--small);
+}

@@ -1,0 +1,64 @@
+@use 'tokens';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color-scheme: dark;
+  background: radial-gradient(ellipse 65% 480px at 50% 0, var(--glow), transparent), var(--canvas);
+  min-height: 100vh;
+  color: var(--text);
+  font: 1rem/1.55 var(--font);
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+h1 {
+  font-size: var(--display);
+  background: var(--heading);
+  background-clip: text;
+  color: transparent;
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+h3 {
+  font-size: var(--title);
+  font-weight: 600;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+[role='alert'] {
+  color: var(--danger);
+}
+@media (forced-colors: active) {
+  h1 {
+    color: CanvasText;
+  }
+}

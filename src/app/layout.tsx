@@ -1,3 +1,5 @@
+import '@fontsource-variable/golos-text'
+import '@/styles/globals.scss'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import styles from './page.module.scss'
