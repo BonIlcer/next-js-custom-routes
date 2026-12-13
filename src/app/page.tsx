@@ -1,10 +1,11 @@
+import { Masthead } from '@/components/ui/masthead'
 import { getPosts } from '@/api/posts'
 import { PostFeed } from './_components/post-feed'
 
 export default async function FeedPage() {
   return (
     <>
-      <h1>Лента постов</h1>
+      <Masthead label="Сообщество">Лента постов</Masthead>
       <PostFeed initial={await getPosts(0)} />
     </>
   )

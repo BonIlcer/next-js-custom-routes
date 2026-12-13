@@ -1,8 +1,11 @@
 'use client'
 
+import { useState } from 'react'
 import { useInfiniteQuery, useIsRestoring } from '@tanstack/react-query'
 import { feedKey } from '../_providers/feed-query-provider'
-import { PostLink } from './post-link'
+import { PostCard } from './post-card'
+import { Button } from '@/components/ui/button'
+import styles from './post-feed.module.scss'
 import { getPosts, PAGE_SIZE, type Post } from '@/api/posts'
 
 export function PostFeed({ initial }: { initial: Post[] }) {
@@ -19,25 +22,37 @@ export function PostFeed({ initial }: { initial: Post[] }) {
         lastPage.length === PAGE_SIZE ? offset + PAGE_SIZE : undefined,
     })
   const posts = data.pages.flat()
+  const [animateFrom, setAnimateFrom] = useState<number | null>(null)
+
+  function showMore() {
+    setAnimateFrom(posts.length)
+    fetchNextPage()
+  }
 
   return (
     <>
       {posts.length === 0 && <p>Постов пока нет.</p>}
-      <ol>
-        {posts.map((post) => (
-          <li key={post.id}>
-            <h2>
-              <PostLink postId={post.id}>{post.title}</PostLink>
-            </h2>
-            <p>{post.body.length > 120 ? post.body.slice(0, 120).trimEnd() + '…' : post.body}</p>
+      <ol className={styles.grid}>
+        {posts.map((post, index) => (
+          <li
+            key={post.id}
+            className={animateFrom !== null && index >= animateFrom ? styles.enter : undefined}
+          >
+            <PostCard post={post} />
           </li>
         ))}
       </ol>
       {isFetchNextPageError && <p role="alert">Не удалось загрузить посты. Попробуйте ещё раз.</p>}
       {hasNextPage && (
-        <button disabled={restoring || isFetchingNextPage} onClick={() => fetchNextPage()}>
+        <Button
+          className={styles.more}
+          size="lg"
+          loading={isFetchingNextPage}
+          disabled={restoring}
+          onClick={showMore}
+        >
           {isFetchingNextPage ? 'Загрузка…' : 'Show More'}
-        </button>
+        </Button>
       )}
     </>
   )

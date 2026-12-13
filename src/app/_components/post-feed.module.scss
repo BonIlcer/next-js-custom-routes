@@ -1,0 +1,40 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 0;
+  list-style: none;
+  @media (max-width: 950px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+  }
+  & + [role='alert'] {
+    margin-top: 24px;
+    text-align: center;
+  }
+}
+button.more {
+  display: flex;
+  margin: 36px auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: appear 320ms ease-out backwards;
+    &:nth-child(3n + 2) {
+      animation-delay: 45ms;
+    }
+    &:nth-child(3n) {
+      animation-delay: 90ms;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
