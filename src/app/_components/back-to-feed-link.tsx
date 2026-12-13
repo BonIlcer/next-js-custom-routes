@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/ui/icons'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useFeedNavigation } from '../_providers/feed-navigation-provider'
@@ -19,6 +20,7 @@ export function BackToFeedLink() {
         }
       }}
     >
+      <Icon name="back" />
       Назад
     </Link>
   )

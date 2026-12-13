@@ -4,6 +4,10 @@ import { type FormEvent, useState } from 'react'
 import { skipToken, useIsRestoring, useQuery, useQueryClient } from '@tanstack/react-query'
 import { commentAuthorKey } from '@/app/_providers/feed-query-provider'
 import { createComment, type Comment } from '@/api/comments'
+import { Avatar } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Input, Textarea } from '@/components/ui/fields'
+import { Card } from '@/components/ui/card'
 import styles from './add-comment.module.scss'
 
 type Author = Pick<Comment, 'name' | 'email'>
@@ -69,44 +73,47 @@ export function AddComment({
   if (restoring) return null
 
   return (
-    <form className={styles.form} onSubmit={author ? submit : saveAuthor}>
-      <fieldset disabled={pending}>
-        <legend>Добавить комментарий</legend>
-        {author ? (
-          <>
-            <p className={styles.author}>
-              <span>
-                Вы вошли как <strong>{author.name}</strong>
-                <small>{author.email}</small>
-              </span>
-              <button className={styles.logout} type="button" onClick={logout}>
-                Выйти
-              </button>
-            </p>
-            <p>
-              <label>
-                Текст <textarea name="body" rows={4} required />
-              </label>
-            </p>
-            <button type="submit">{pending ? 'Отправка…' : 'Отправить'}</button>
-          </>
-        ) : (
-          <>
-            <p>
-              <label>
-                Имя <input name="name" autoComplete="name" required />
-              </label>
-            </p>
-            <p>
-              <label>
-                Email <input name="email" type="email" autoComplete="email" required />
-              </label>
-            </p>
-            <button type="submit">Сохранить</button>
-          </>
-        )}
-      </fieldset>
-      <p role="status">{message}</p>
-    </form>
+    <Card className={styles.panel}>
+      <form className={styles.form} onSubmit={author ? submit : saveAuthor}>
+        <fieldset disabled={pending}>
+          <legend>Добавить комментарий</legend>
+          {author ? (
+            <>
+              <p className={styles.author}>
+                <Avatar seed={author.email} />
+                <span>
+                  Вы вошли как <strong>{author.name}</strong>
+                  <small>{author.email}</small>
+                </span>
+                <Button variant="ghost" type="button" onClick={logout}>
+                  Выйти
+                </Button>
+              </p>
+              <Textarea
+                label="Текст"
+                name="body"
+                rows={4}
+                required
+                placeholder="Напишите комментарий…"
+              />
+              <Button loading={pending} type="submit">
+                {pending ? 'Отправка…' : 'Отправить'}
+              </Button>
+            </>
+          ) : (
+            <>
+              <div className={styles.fields}>
+                <Input label="Имя" name="name" autoComplete="name" required />
+                <Input label="Email" name="email" type="email" autoComplete="email" required />
+              </div>
+              <Button loading={pending} type="submit">
+                Сохранить
+              </Button>
+            </>
+          )}
+        </fieldset>
+        <p role="status">{message}</p>
+      </form>
+    </Card>
   )
 }

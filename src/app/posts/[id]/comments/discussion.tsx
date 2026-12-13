@@ -1,8 +1,10 @@
 'use client'
 
+import { Avatar } from '@/components/ui/avatar'
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query'
 import { addedCommentsKey } from '@/app/_providers/feed-query-provider'
 import type { Comment } from '@/api/comments'
+import styles from './discussion.module.scss'
 import { AddComment } from './add-comment'
 
 export function Discussion({ postId, initial }: { postId: number; initial: Comment[] }) {
@@ -23,12 +25,17 @@ export function Discussion({ postId, initial }: { postId: number; initial: Comme
     <>
       <AddComment postId={postId} onCreated={handleCommentCreated} />
       {comments.length === 0 && <p>Комментариев пока нет.</p>}
-      <ol>
+      <ol className={styles.comments}>
         {comments.map(({ key, comment }) => (
           <li key={key}>
-            <h2>{comment.name}</h2>
-            <p>{comment.email}</p>
-            <p style={{ whiteSpace: 'pre-line' }}>{comment.body}</p>
+            <div className={styles.author}>
+              <Avatar seed={comment.email} size={40} />
+              <div>
+                <h3>{comment.name}</h3>
+                <small>{comment.email}</small>
+              </div>
+            </div>
+            <p>{comment.body}</p>
           </li>
         ))}
       </ol>

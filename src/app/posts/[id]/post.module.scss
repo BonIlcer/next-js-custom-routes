@@ -1,0 +1,33 @@
+.reading {
+  max-width: var(--reading);
+  margin: var(--section) auto 0;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    min-height: 44px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  article {
+    margin: 30px 0 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 36px;
+
+    h1 {
+      margin: 14px 0 24px;
+      text-wrap: balance;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+    p {
+      white-space: pre-line;
+      line-height: 1.75;
+      font-size: 1.125rem;
+    }
+  }
+}

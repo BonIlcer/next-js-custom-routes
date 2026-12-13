@@ -1,3 +1,4 @@
+import styles from './discussion.module.scss'
 import Link from 'next/link'
 import { getComments } from '@/api/comments'
 import { postUrl } from '@/routes'
@@ -8,10 +9,12 @@ export default async function CommentsPage({ params }: PageProps<'/posts/[id]/co
 
   return (
     <section>
-      <Link href={postUrl(postId)} replace scroll={false}>
-        Скрыть комментарии
-      </Link>
-      <h2>Комментарии</h2>
+      <div className={styles.heading}>
+        <h2>Комментарии</h2>
+        <Link href={postUrl(postId)} replace scroll={false}>
+          Скрыть комментарии
+        </Link>
+      </div>
       <Discussion postId={postId} initial={await getComments(postId)} />
     </section>
   )
