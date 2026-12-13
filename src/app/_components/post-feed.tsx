@@ -50,6 +50,7 @@ export function PostFeed({ initial }: { initial: Post[] }) {
         <Button
           className={styles.more}
           size="lg"
+          glow
           loading={isFetchingNextPage}
           disabled={restoring}
           onClick={showMore}

@@ -4,11 +4,13 @@ import styles from './button.module.scss'
 type Props = ComponentProps<'button'> & {
   variant?: 'primary' | 'secondary' | 'ghost'
   size?: 'md' | 'lg'
+  glow?: boolean
   loading?: boolean
 }
 export function Button({
   variant = 'primary',
   size = 'md',
+  glow = false,
   loading,
   disabled,
   type = 'button',
@@ -21,6 +23,7 @@ export function Button({
       {...props}
       type={type}
       className={[styles.button, styles[variant], styles[size], className].join(' ')}
+      data-glow={glow || undefined}
       disabled={disabled || loading}
       aria-busy={loading}
     >

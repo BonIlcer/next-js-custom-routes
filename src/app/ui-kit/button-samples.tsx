@@ -7,7 +7,7 @@ export function ButtonSamples() {
   const [selected, setSelected] = useState('Нажмите кнопку для проверки')
   return (
     <div className={styles.buttons}>
-      <Button size="lg" onClick={() => setSelected('Большая · lg')}>
+      <Button size="lg" glow onClick={() => setSelected('Большая · lg · glow')}>
         Большая <Icon name="forward" />
       </Button>
       <Button onClick={() => setSelected('Основная · primary')}>Основная</Button>

@@ -14,6 +14,10 @@
     filter: brightness(1.14);
     box-shadow: 0 0 20px var(--glow);
   }
+  &[data-glow]:enabled:is(:hover, :focus-visible) {
+    filter: brightness(1.03);
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
   &:enabled:active {
     transform: translateY(2px);
   }
@@ -51,7 +55,7 @@
 .ghost {
   background: transparent;
   color: var(--accent);
-  padding-inline: 6px;
+  padding-inline: var(--gap);
 }
 @keyframes spin {
   to {
