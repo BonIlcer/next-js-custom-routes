@@ -5,11 +5,11 @@ import { PostAuthor } from './post-author'
 import { PostLink } from './post-link'
 import styles from './post-card.module.scss'
 
-export function PostCard({ post }: { post: Post }) {
+export function PostCard({ post, authorName }: { post: Post; authorName?: string }) {
   return (
     <SpotlightCard className={styles.post}>
       <div className={styles.meta}>
-        <PostAuthor post={post} />
+        <PostAuthor post={post} authorName={authorName} />
         <Icon name="open" />
       </div>
       <h2>

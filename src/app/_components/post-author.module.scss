@@ -4,7 +4,11 @@
   gap: 8px;
   color: var(--accent);
   font-size: var(--small);
-  span {
-    color: var(--muted);
-  }
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  color: var(--muted);
+  white-space: nowrap;
 }

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import styles from './post-feed.module.scss'
 import { getPosts, PAGE_SIZE, type Post } from '@/api/posts'
 
-export function PostFeed({ initial }: { initial: Post[] }) {
+export function PostFeed({ initial, authors }: { initial: Post[]; authors: Map<number, string> }) {
   const restoring = useIsRestoring()
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetchNextPageError } =
     useInfiniteQuery({
@@ -40,7 +40,7 @@ export function PostFeed({ initial }: { initial: Post[] }) {
               key={post.id}
               className={animateFrom !== null && index >= animateFrom ? styles.enter : undefined}
             >
-              <PostCard post={post} />
+              <PostCard post={post} authorName={authors.get(post.userId)} />
             </li>
           ))}
         </ol>
