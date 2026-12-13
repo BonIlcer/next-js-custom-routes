@@ -1,3 +1,4 @@
+import { Avatar } from '@/components/ui/avatar'
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Input, Textarea } from '@/components/ui/fields'
@@ -71,6 +72,12 @@ export default function Kit() {
             <p>Основной текст · 16 / 400</p>
             <span>Подпись · 14 / 400</span>
           </Card>
+          <h2>Аватары</h2>
+          <div className={styles.avatars}>
+            {[1, 2, 3, 4, 5, 6].map((id) => (
+              <Avatar key={id} seed={`user-${id}`} />
+            ))}
+          </div>
           <h2>Иконки</h2>
           <div className={styles.icons}>
             {icons.map((name) => (

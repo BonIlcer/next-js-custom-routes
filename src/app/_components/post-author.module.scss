@@ -1,0 +1,10 @@
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: var(--small);
+  span {
+    color: var(--muted);
+  }
+}

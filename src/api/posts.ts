@@ -2,6 +2,7 @@ import { ApiError, request } from './request'
 
 export interface Post {
   id: number
+  userId: number
   title: string
   body: string
 }

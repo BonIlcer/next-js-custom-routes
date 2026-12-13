@@ -107,3 +107,9 @@
   color: var(--muted);
   font-size: var(--small);
 }
+
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
