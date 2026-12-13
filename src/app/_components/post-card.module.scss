@@ -1,6 +1,6 @@
 .post {
   height: 100%;
-  position: relative;
+
   transition:
     border-color var(--speed),
     box-shadow var(--speed);
@@ -29,11 +29,13 @@
   }
   &:hover,
   &:focus-within {
-    border-color: var(--accent);
     box-shadow: 0 4px 30px var(--glow);
     .meta > svg {
       transform: translate(2px, -2px);
     }
+  }
+  &:focus-within {
+    border-color: var(--accent);
   }
 }
 .meta {

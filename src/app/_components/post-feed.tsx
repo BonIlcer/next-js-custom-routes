@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { LazyMotion, domMin } from 'motion/react'
 import { useInfiniteQuery, useIsRestoring } from '@tanstack/react-query'
 import { feedKey } from '../_providers/feed-query-provider'
 import { PostCard } from './post-card'
@@ -32,16 +33,18 @@ export function PostFeed({ initial }: { initial: Post[] }) {
   return (
     <>
       {posts.length === 0 && <p>Постов пока нет.</p>}
-      <ol className={styles.grid}>
-        {posts.map((post, index) => (
-          <li
-            key={post.id}
-            className={animateFrom !== null && index >= animateFrom ? styles.enter : undefined}
-          >
-            <PostCard post={post} />
-          </li>
-        ))}
-      </ol>
+      <LazyMotion features={domMin}>
+        <ol className={styles.grid}>
+          {posts.map((post, index) => (
+            <li
+              key={post.id}
+              className={animateFrom !== null && index >= animateFrom ? styles.enter : undefined}
+            >
+              <PostCard post={post} />
+            </li>
+          ))}
+        </ol>
+      </LazyMotion>
       {isFetchNextPageError && <p role="alert">Не удалось загрузить посты. Попробуйте ещё раз.</p>}
       {hasNextPage && (
         <Button

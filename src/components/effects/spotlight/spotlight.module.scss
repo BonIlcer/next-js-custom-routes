@@ -1,0 +1,36 @@
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity var(--speed);
+    }
+    &::before {
+      background: radial-gradient(
+        220px circle at var(--spot),
+        color-mix(in srgb, var(--accent) 14%, transparent),
+        transparent
+      );
+    }
+    &::after {
+      padding: 1px;
+      background: radial-gradient(160px circle at var(--spot), var(--accent), transparent);
+      mask:
+        linear-gradient(black 0 0) content-box,
+        linear-gradient(black 0 0);
+      mask-composite: exclude;
+    }
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
