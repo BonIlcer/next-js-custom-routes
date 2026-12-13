@@ -1,3 +1,6 @@
+import Image from 'next/image'
+import logo from './cyberyozh.png'
+import Link from 'next/link'
 import '@fontsource-variable/golos-text'
 import '@/styles/globals.scss'
 import type { Metadata } from 'next'
@@ -12,6 +15,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru">
       <body>
+        <header className={styles.header}>
+          <Link href="/">
+            <Image src={logo} alt="CyberYozh" unoptimized loading="eager" />
+          </Link>
+          <Link href="/ui-kit">UI Kit ↗</Link>
+        </header>
         <FeedQueryProvider>
           <FeedNavigationProvider>
             <main className={styles.page}>{children}</main>

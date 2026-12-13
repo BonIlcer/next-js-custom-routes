@@ -1,4 +1,35 @@
-.page {
+.page,
+.header {
   margin-inline: auto;
-  max-width: 64rem;
+  width: min(calc(100% - 32px), var(--width));
+}
+.page {
+  padding-bottom: var(--section);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 16px var(--inset);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  a {
+    text-decoration: none;
+    font-size: var(--small);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  img {
+    display: block;
+  }
+}
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: var(--section) 0;
+  text-align: center;
 }
