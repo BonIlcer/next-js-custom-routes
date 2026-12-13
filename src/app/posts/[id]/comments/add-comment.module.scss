@@ -17,9 +17,6 @@
   button[type='submit'] {
     margin-top: var(--gap);
   }
-  [role='status']:not(:empty) {
-    margin-top: 12px;
-  }
 }
 .fields {
   display: grid;
@@ -42,4 +39,9 @@
   button {
     flex: none;
   }
+}
+.step {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 6px;
 }

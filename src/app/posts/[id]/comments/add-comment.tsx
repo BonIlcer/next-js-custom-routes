@@ -1,6 +1,8 @@
 'use client'
 
-import { type FormEvent, useState } from 'react'
+import { AnimatePresence, useIsPresent } from 'motion/react'
+import * as m from 'motion/react-m'
+import { type ReactNode, type FormEvent, useState } from 'react'
 import { skipToken, useIsRestoring, useQuery, useQueryClient } from '@tanstack/react-query'
 import { commentAuthorKey } from '@/app/_providers/feed-query-provider'
 import { createComment, type Comment } from '@/api/comments'
@@ -11,6 +13,21 @@ import { Card } from '@/components/ui/card'
 import styles from './add-comment.module.scss'
 
 type Author = Pick<Comment, 'name' | 'email'>
+
+function FormStep({ children }: { children: ReactNode }) {
+  const present = useIsPresent()
+  return (
+    <m.div
+      className={styles.step}
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      inert={!present}
+    >
+      <fieldset disabled={!present}>{children}</fieldset>
+    </m.div>
+  )
+}
 
 export function AddComment({
   postId,
@@ -77,42 +94,59 @@ export function AddComment({
       <form className={styles.form} onSubmit={author ? submit : saveAuthor}>
         <fieldset disabled={pending}>
           <legend>Добавить комментарий</legend>
-          {author ? (
-            <>
-              <p className={styles.author}>
-                <Avatar seed={author.email} />
-                <span>
-                  Вы вошли как <strong>{author.name}</strong>
-                  <small>{author.email}</small>
-                </span>
-                <Button variant="ghost" type="button" onClick={logout}>
-                  Выйти
-                </Button>
-              </p>
-              <Textarea
-                label="Текст"
-                name="body"
-                rows={4}
-                required
-                placeholder="Напишите комментарий…"
-              />
-              <Button loading={pending} type="submit">
-                {pending ? 'Отправка…' : 'Отправить'}
-              </Button>
-            </>
-          ) : (
-            <>
-              <div className={styles.fields}>
-                <Input label="Имя" name="name" autoComplete="name" required />
-                <Input label="Email" name="email" type="email" autoComplete="email" required />
-              </div>
-              <Button loading={pending} type="submit">
-                Сохранить
-              </Button>
-            </>
-          )}
+          <AnimatePresence initial={false}>
+            <FormStep key={author ? 'comment' : 'author'}>
+              {author ? (
+                <>
+                  <p className={styles.author}>
+                    <Avatar seed={author.email} />
+                    <span>
+                      Вы вошли как <strong>{author.name}</strong>
+                      <small>{author.email}</small>
+                    </span>
+                    <Button variant="ghost" type="button" onClick={logout}>
+                      Выйти
+                    </Button>
+                  </p>
+                  <Textarea
+                    label="Текст"
+                    name="body"
+                    rows={4}
+                    required
+                    placeholder="Напишите комментарий…"
+                  />
+                  <Button loading={pending} type="submit">
+                    {pending ? 'Отправка…' : 'Отправить'}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <div className={styles.fields}>
+                    <Input label="Имя" name="name" autoComplete="name" required />
+                    <Input label="Email" name="email" type="email" autoComplete="email" required />
+                  </div>
+                  <Button loading={pending} type="submit">
+                    Сохранить
+                  </Button>
+                </>
+              )}
+            </FormStep>
+          </AnimatePresence>
         </fieldset>
-        <p role="status">{message}</p>
+        <p role="status">
+          <AnimatePresence>
+            {message && (
+              <m.span
+                className={styles.step}
+                initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                animate={{ height: 'auto', opacity: 1, marginTop: 12 }}
+                exit={{ height: 0, opacity: 0, marginTop: 0 }}
+              >
+                {message}
+              </m.span>
+            )}
+          </AnimatePresence>
+        </p>
       </form>
     </Card>
   )

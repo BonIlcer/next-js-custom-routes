@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
+import { useRef, type PointerEvent, type ReactNode } from 'react'
 import {
   LazyMotion,
   domMin,
@@ -12,18 +12,11 @@ import {
   type MotionValue,
 } from 'motion/react'
 import * as m from 'motion/react-m'
+import { useMotionAllowed } from '../use-motion-allowed'
 import { wave } from './wave'
 import styles from './living-wave.module.scss'
 
 const spring = { stiffness: 110, damping: 23 }
-const motionAllowed = () => window.matchMedia('(prefers-reduced-motion: no-preference)')
-
-function subscribe(notify: () => void) {
-  const query = motionAllowed()
-  query.addEventListener('change', notify)
-  return () => query.removeEventListener('change', notify)
-}
-
 // Mount the frame loop only while visible. Keep the phase when scrolling away.
 function WaveClock({ time }: { time: MotionValue<number> }) {
   useAnimationFrame((_, delta) => time.set(time.get() + delta * 0.00075))
@@ -45,11 +38,7 @@ function WaveLine({ index, time, left, right }: WaveLineProps) {
 export function LivingWave({ children, className }: { children: ReactNode; className: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const visible = useInView(ref)
-  const enabled = useSyncExternalStore(
-    subscribe,
-    () => motionAllowed().matches,
-    () => false,
-  )
+  const enabled = useMotionAllowed()
   const time = useMotionValue(0)
   const left = useSpring(0, spring)
   const right = useSpring(0, spring)
