@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import styles from './fields.module.scss'
+
 export function Input({ label, ...props }: ComponentProps<'input'> & { label: string }) {
   return (
     <label className={styles.field}>
@@ -8,7 +9,10 @@ export function Input({ label, ...props }: ComponentProps<'input'> & { label: st
     </label>
   )
 }
-export function Textarea({ label, ...props }: ComponentProps<'textarea'> & { label: string }) {
+type TextareaProps = ComponentProps<'textarea'> &
+  ({ label: string } | { label?: never; 'aria-label': string })
+
+export function Textarea({ label, ...props }: TextareaProps) {
   return (
     <label className={styles.field}>
       {label}

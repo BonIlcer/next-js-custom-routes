@@ -109,7 +109,7 @@ export function AddComment({
                     </Button>
                   </p>
                   <Textarea
-                    label="Текст"
+                    aria-label="Комментарий"
                     name="body"
                     rows={4}
                     required
