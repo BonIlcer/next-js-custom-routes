@@ -1,6 +1,8 @@
 # Лента постов на Next.js
 
-![Лента на десктопе и обсуждение поста на мобильном экране](./docs/images/cover.webp)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-dcffaa?style=for-the-badge&logo=vercel&logoColor=080a12)](https://next-js-custom-routes.vercel.app/) · [Пост № 42](https://next-js-custom-routes.vercel.app/post-42) · [Комментарии](https://next-js-custom-routes.vercel.app/post-42-comments) · [UI Kit](https://next-js-custom-routes.vercel.app/ui-kit)
+
+[![Лента на десктопе и обсуждение поста на мобильном экране](./docs/images/cover.webp)](https://next-js-custom-routes.vercel.app/)
 
 ![Next.js 16.5.1](https://img.shields.io/badge/Next.js-16.5.1-171923?logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-171923?logo=react)
